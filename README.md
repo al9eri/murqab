@@ -11,6 +11,12 @@
 
 I built it because LLMs ingest `.docx` files, PDFs, and third-party MCP tool outputs blindly. Most scanners only check plain JSON text and miss Word `<w:vanish/>` runs, PDF `3 Tr` invisible text streams, `tools/list` poisoning, mid-session tool rug-pulls, or secrets sneaking back out in tool arguments. Everything runs locally in Rust at ~55 µs per 10 KB doc with no LLM-judge latency.
 
+<p align="left">
+  <img src="./assets/murqab-launch.gif" width="100%" alt="murqab 20s launch demo" />
+</p>
+
+*20s walkthrough (`-32001` rug-pull, `-32002` taint guard, `-32003` egress DLP, `~55 µs`/doc) — [watch 1080p MP4 with audio](./assets/murqab-launch.mp4).*
+
 ## How it sits in the loop
 
 ```text
